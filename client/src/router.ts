@@ -11,6 +11,8 @@ export const router = createRouter({
     { path: '/budgets', name: 'budgets', component: () => import('./views/BudgetsView.vue') },
     { path: '/recurring', name: 'recurring', component: () => import('./views/RecurringView.vue') },
     { path: '/trends', name: 'trends', component: () => import('./views/TrendsView.vue') },
+    { path: '/bank', name: 'bank', component: () => import('./views/BankView.vue') },
+    { path: '/bank/callback', name: 'bank-callback', component: () => import('./views/BankCallbackView.vue') },
     { path: '/:rest(.*)', redirect: '/' },
   ],
 })

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Calendar, ChartPie, Coins, LogOut, Moon, Repeat, Sun, TrendingUp } from 'lucide-vue-next'
+import { Calendar, ChartPie, Coins, Landmark, LogOut, Moon, Repeat, Sun, TrendingUp } from 'lucide-vue-next'
 import { useRouter } from 'vue-router'
 import { setCurrency, signOut, state, theme, toggleTheme } from './store'
 
@@ -10,6 +10,7 @@ const links = [
   { to: '/budgets', label: 'Budgets', icon: ChartPie },
   { to: '/recurring', label: 'Recurring', icon: Repeat },
   { to: '/trends', label: 'Trends', icon: TrendingUp },
+  { to: '/bank', label: 'Bank', icon: Landmark },
 ]
 
 const changeCurrency = (e: Event) => setCurrency((e.target as HTMLSelectElement).value)

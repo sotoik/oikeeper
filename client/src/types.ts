@@ -18,3 +18,18 @@ export type Projection = {
   categories: { categoryId: number; projected: number; estimate: number }[]
   totals: { earned: number; spent: number; left: number }
 }
+export type BankStatus = {
+  configured: boolean
+  toReview: number
+  settings: { letterSwaps: string; oneOffPrefixes: string[] }
+  connections: {
+    id: number; bankName: string; bankCountry: string; validUntil: string; expired: boolean
+    accounts: { id: number; name: string; tail: string; currency: string; accountType: string; enabled: boolean; lastSyncedAt: string | null }[]
+  }[]
+}
+export type BankOption = { name: string; country: string; logo: string | null }
+export type BankGroup = {
+  payee: string; kind: Kind; label: string; currency: string; total: number; count: number
+  items: { id: number; amount: number; date: string; label: string }[]
+}
+export type SyncResult = { from: string; fetched: number; added: number; matched: number; toReview: number; pending: number }
