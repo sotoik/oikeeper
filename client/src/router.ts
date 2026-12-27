@@ -13,12 +13,15 @@ export const router = createRouter({
     { path: '/trends', name: 'trends', component: () => import('./views/TrendsView.vue') },
     { path: '/bank', name: 'bank', component: () => import('./views/BankView.vue') },
     { path: '/bank/callback', name: 'bank-callback', component: () => import('./views/BankCallbackView.vue') },
+    { path: '/privacy', name: 'privacy', component: () => import('./views/LegalView.vue'), meta: { public: true } },
+    { path: '/terms', name: 'terms', component: () => import('./views/LegalView.vue'), meta: { public: true } },
     { path: '/:rest(.*)', redirect: '/' },
   ],
 })
 
 router.beforeEach(async (to) => {
   await ensureLoaded()
+  if (to.meta.public) return
   if (!state.user && to.name !== 'login') return { name: 'login' }
   if (state.user && to.name === 'login') return { name: 'month' }
 })
