@@ -1,20 +1,20 @@
-# Runs Tally with its own MariaDB.  Start:  docker compose up --build
+# Runs Oikeeper with its own MariaDB.  Start:  docker compose up --build
 # Then open http://localhost:8080.  Demo data:  docker compose exec app node scripts/seed-demo.mjs
 services:
   app:
     build: .
     ports:
       # Bound to this machine only. Change 127.0.0.1 to 0.0.0.0 to reach it from other devices.
-      - "127.0.0.1:${TALLY_PORT:-8080}:3001"
+      - "127.0.0.1:${OIKEEPER_PORT:-8080}:3001"
     environment:
       DB_HOST: db
-      DB_USER: tally
-      DB_PASSWORD: ${DB_PASSWORD:-tally-local}
-      DB_NAME: tally
+      DB_USER: ${OIKEEPER_DB_USER:-oikeeper}
+      DB_PASSWORD: ${OIKEEPER_DB_PASSWORD:-oikeeper-local}
+      DB_NAME: ${OIKEEPER_DB_NAME:-oikeeper}
       # The session cookie is marked Secure only when the app is served over https.
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
       # Keeps this copy's sign-in apart from another copy running on the same machine.
-      COOKIE_NAME: tally_docker_sid
+      COOKIE_NAME: oikeeper_sid
     depends_on:
       db:
         condition: service_healthy
@@ -23,10 +23,10 @@ services:
   db:
     image: mariadb:11
     environment:
-      MARIADB_DATABASE: tally
-      MARIADB_USER: tally
+      MARIADB_DATABASE: ${OIKEEPER_DB_NAME:-oikeeper}
+      MARIADB_USER: ${OIKEEPER_DB_USER:-oikeeper}
       # Only reachable from the app container: no port is published.
-      MARIADB_PASSWORD: ${DB_PASSWORD:-tally-local}
+      MARIADB_PASSWORD: ${OIKEEPER_DB_PASSWORD:-oikeeper-local}
       MARIADB_RANDOM_ROOT_PASSWORD: "1"
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     volumes:

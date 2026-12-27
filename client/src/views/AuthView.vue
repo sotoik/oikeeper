@@ -45,7 +45,7 @@ async function submit() {
 <template>
   <div class="auth">
     <aside class="auth-side">
-      <p class="brand">Tally</p>
+      <p class="brand">Oikeeper</p>
       <div class="auth-pitch">
         <p class="auth-headline">Know where the month went.</p>
         <ul>
@@ -58,7 +58,7 @@ async function submit() {
 
     <main class="auth-main">
       <div class="auth-form">
-        <p class="brand auth-brand-mobile">Tally</p>
+        <p class="brand auth-brand-mobile">Oikeeper</p>
         <div class="seg" role="group" aria-label="Sign in or create an account">
           <button type="button" :aria-pressed="isLogin" @click="switchTo('login')">Sign in</button>
           <button type="button" :aria-pressed="!isLogin" @click="switchTo('register')">Create account</button>

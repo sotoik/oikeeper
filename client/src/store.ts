@@ -45,12 +45,12 @@ export const currency = () => state.user?.currency ?? 'GBP'
 
 // Theme: light by default, remembered per browser.
 function savedTheme(): 'light' | 'dark' {
-  try { return localStorage.getItem('tally-theme') === 'dark' ? 'dark' : 'light' } catch { return 'light' }
+  try { return localStorage.getItem('oikeeper-theme') === 'dark' ? 'dark' : 'light' } catch { return 'light' }
 }
 export const theme = reactive({ value: savedTheme() })
 
 export function toggleTheme() {
   theme.value = theme.value === 'dark' ? 'light' : 'dark'
   document.documentElement.dataset.theme = theme.value
-  try { localStorage.setItem('tally-theme', theme.value) } catch { /* storage unavailable: applies for this visit only */ }
+  try { localStorage.setItem('oikeeper-theme', theme.value) } catch { /* storage unavailable: applies for this visit only */ }
 }

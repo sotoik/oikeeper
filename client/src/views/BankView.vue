@@ -14,7 +14,7 @@ const countries = [
 function startCountry() {
   const known = (code?: string | null) => (code && countries.some(([c]) => c === code) ? code : null)
   let saved: string | null = null
-  try { saved = localStorage.getItem('tally-bank-country') } catch { /* storage unavailable */ }
+  try { saved = localStorage.getItem('oikeeper-bank-country') } catch { /* storage unavailable */ }
   let region: string | undefined
   try { region = new Intl.Locale(navigator.language).region } catch { /* unknown locale */ }
   return known(saved) ?? known(region) ?? countries[0][0]
@@ -134,7 +134,7 @@ const saveSettings = () => run('settings', async () => {
 })
 
 watch(country, (code) => {
-  try { localStorage.setItem('tally-bank-country', code) } catch { /* not remembered */ }
+  try { localStorage.setItem('oikeeper-bank-country', code) } catch { /* not remembered */ }
   loadBanks()
 })
 onMounted(() => run('load', async () => {

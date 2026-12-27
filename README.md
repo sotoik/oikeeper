@@ -1,7 +1,9 @@
-# Tally
+# Oikeeper
 
 A self-hosted personal finance tracker: record what you earn and spend, set budgets, automate recurring
 items, see where the year went, and optionally pull transactions straight from your bank.
+
+The name joins *oikos*, Greek for household and the root of "economy", with *keeper*: a bookkeeper for the house.
 
 ## Features
 
@@ -38,7 +40,7 @@ docker compose exec app node scripts/seed-demo.mjs
 
 The demo sign-in is at the top of `scripts/seed-demo.mjs`. The database lives in a Docker volume, so it
 survives restarts. `docker compose down` stops everything; add `-v` to delete the data as well. Set
-`TALLY_PORT` to use a port other than 8080 and `DB_PASSWORD` to change the database password (the
+`OIKEEPER_PORT` to use a port other than 8080 and `OIKEEPER_DB_PASSWORD` to change the database password (the
 database is not reachable from outside the containers).
 
 ## Run it for development
