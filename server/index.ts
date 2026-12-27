@@ -52,7 +52,7 @@ if (existsSync(path.join(certDir, 'localhost-cert.pem'))) {
   https.createServer(
     { key: readFileSync(path.join(certDir, 'localhost-key.pem')), cert: readFileSync(path.join(certDir, 'localhost-cert.pem')) },
     (req, res) => { res.writeHead(302, { Location: appUrl + (req.url ?? '/'), 'Cache-Control': 'no-store' }).end() },
-  ).listen(httpsPort, 'localhost', () => console.log(`Secure return address on https://localhost:${httpsPort} -> ${appUrl}`))
+  ).listen(httpsPort, process.env.API_HOST ?? 'localhost', () => console.log(`Secure return address on https://localhost:${httpsPort} -> ${appUrl}`))
 }
 
 const port = Number(process.env.API_PORT ?? 3001)
