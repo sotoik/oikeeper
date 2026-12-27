@@ -506,3 +506,10 @@ input::placeholder { color: var(--muted); opacity: 0.7; }
 .bank-settings summary { cursor: pointer; font-weight: 600; }
 .bank-settings[open] summary { margin-bottom: 10px; }
 .bank-settings .stack { margin-top: 14px; }
+
+/* ---------- Wordmark: "Oi" (from oikos) in coin gold, "keeper" in the brand colour ---------- */
+:root { --brand-oi: #b7791f; }
+:root[data-theme='dark'] { --brand-oi: #e3b25c; }
+.brand-oi { color: var(--brand-oi); }
+.auth-side .brand-oi { color: #ecc27a; }
+.legal a.brand { text-decoration: none; color: var(--ink-in); }

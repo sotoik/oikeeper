@@ -24,7 +24,7 @@ async function leave() {
 <template>
   <div v-if="state.user" class="shell">
     <nav class="side" aria-label="Sections">
-      <RouterLink to="/" class="brand">Oikeeper</RouterLink>
+      <RouterLink to="/" class="brand"><span class="brand-oi">Oi</span>keeper</RouterLink>
       <div class="side-links">
         <RouterLink v-for="l in links" :key="l.to" :to="l.to">
           <component :is="l.icon" :size="18" aria-hidden="true" /><span>{{ l.label }}</span>
@@ -48,7 +48,7 @@ async function leave() {
     </nav>
     <div class="main-col">
       <header class="mobile-top">
-        <RouterLink to="/" class="brand">Oikeeper</RouterLink>
+        <RouterLink to="/" class="brand"><span class="brand-oi">Oi</span>keeper</RouterLink>
         <div>
           <label class="sr-only" for="currency-mobile">Currency</label>
           <select id="currency-mobile" class="select-quiet" :value="state.user.currency" @change="changeCurrency">

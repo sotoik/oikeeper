@@ -10,7 +10,7 @@ const isPrivacy = computed(() => route.name === 'privacy')
 
 <template>
   <article class="legal">
-    <RouterLink to="/" class="brand">Oikeeper</RouterLink>
+    <RouterLink to="/" class="brand"><span class="brand-oi">Oi</span>keeper</RouterLink>
 
     <template v-if="isPrivacy">
       <h1>Privacy notice</h1>
