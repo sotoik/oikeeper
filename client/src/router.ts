@@ -1,0 +1,22 @@
+import { createRouter, createWebHistory } from 'vue-router'
+import { ensureLoaded, state } from './store'
+import AuthView from './views/AuthView.vue'
+import MonthView from './views/MonthView.vue'
+
+export const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: '/login', name: 'login', component: AuthView },
+    { path: '/', name: 'month', component: MonthView },
+    { path: '/budgets', name: 'budgets', component: () => import('./views/BudgetsView.vue') },
+    { path: '/recurring', name: 'recurring', component: () => import('./views/RecurringView.vue') },
+    { path: '/trends', name: 'trends', component: () => import('./views/TrendsView.vue') },
+    { path: '/:rest(.*)', redirect: '/' },
+  ],
+})
+
+router.beforeEach(async (to) => {
+  await ensureLoaded()
+  if (!state.user && to.name !== 'login') return { name: 'login' }
+  if (state.user && to.name === 'login') return { name: 'month' }
+})
